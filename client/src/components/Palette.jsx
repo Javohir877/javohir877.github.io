@@ -3,10 +3,21 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { LANGS, useLang } from "../i18n.jsx";
 import Icon, { Lbl } from "./Icon.jsx";
 
-const SECTIONS = [["ishlar", "works"], ["botlar", "bots"], ["jarayon", "process"], ["kvant", "quantum"], ["github", "github"], ["aloqa", "contact"]];
+// [i18n kaliti, havola]: bosh sahifadagi bo'limlar va alohida sahifalar
+const SECTIONS = [["works", "/#ishlar"], ["bots", "/#botlar"], ["quantum", "/kvant/"], ["about", "/haqida/"], ["process", "/haqida/#jarayon"], ["github", "/haqida/#github"], ["contact", "#aloqa"]];
+
+// shu sahifada bo'lsa — silliq suriladi, bo'lmasa o'sha sahifaga o'tadi
+function go(url) {
+  const [path, hash] = url.split("#");
+  if ((!path || path === location.pathname) && hash) {
+    const el = document.getElementById(hash);
+    if (el) return el.scrollIntoView({ behavior: "smooth" });
+  }
+  location.assign(url);
+}
 const LANG_NAMES = { uz: "O'zbekcha", ru: "Русский", en: "English" };
 
-export default function Palette({ open, setOpen, sites, bots, onProject }) {
+export default function Palette({ open, setOpen, sites, bots }) {
   const { t, pick, setLang } = useLang();
   const [q, setQ] = useState("");
   const [active, setActive] = useState(0);
@@ -35,13 +46,13 @@ export default function Palette({ open, setOpen, sites, bots, onProject }) {
 
   const items = useMemo(() => {
     const all = [
-      ...SECTIONS.map(([id, key]) => ({
+      ...SECTIONS.map(([key, url]) => ({
         kind: t.palette.section, label: t.nav[key], icon: "section",
-        run: () => (id === "kvant" ? location.assign("/kvant/") : document.getElementById(id)?.scrollIntoView({ behavior: "smooth" })),
+        run: () => go(url),
       })),
-      ...sites.map((s, i) => ({
+      ...sites.map((s) => ({
         kind: t.palette.project, label: s.name, extra: pick(s.text), icon: "project",
-        run: () => onProject(i),
+        run: () => location.assign(`/ish/${s.id}/`),
       })),
       ...bots.filter((b) => b.url).map((b) => ({
         kind: t.palette.bot, label: b.name, extra: b.platform === "discord" ? "Discord" : "@" + b.user, icon: b.platform,
@@ -57,7 +68,7 @@ export default function Palette({ open, setOpen, sites, bots, onProject }) {
     const needle = q.trim().toLowerCase();
     if (!needle) return all;
     return all.filter((it) => `${it.label} ${it.extra || ""} ${it.kind}`.toLowerCase().includes(needle));
-  }, [q, t, pick, sites, bots, onProject, setLang]);
+  }, [q, t, pick, sites, bots, setLang]);
 
   useEffect(() => {
     list.current?.querySelector(".on")?.scrollIntoView({ block: "nearest" });

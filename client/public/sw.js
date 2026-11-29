@@ -2,8 +2,8 @@
 // Sahifa (HTML) har doim avval internetdan olinadi — yangilanish darhol ko'rinadi;
 // internet bo'lmasa, saqlangan nusxa ochiladi. /assets/ fayllari nomida hash bor,
 // shuning uchun ular keshdan beriladi; rasmlar keshdan beriladi va fonda yangilanadi.
-const CACHE = "javohir-v14";
-const SHELL = ["/", "/kvant/", "/favicon.svg", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png"];
+const CACHE = "javohir-v15";
+const SHELL = ["/", "/kvant/", "/haqida/", "/ish/", "/favicon.svg", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

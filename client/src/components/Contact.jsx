@@ -1,35 +1,36 @@
-import { useRef } from "react";
+// Aloqa: sarlavha va ikkita karta — Telegram (asosiy) va GitHub.
 import { useReveal } from "../hooks/useReveal.js";
 import { useLang } from "../i18n.jsx";
-import Icon, { Lbl } from "./Icon.jsx";
+import Icon from "./Icon.jsx";
 
-const finePointer = typeof matchMedia !== "undefined" && matchMedia("(hover: hover) and (pointer: fine)").matches;
+const CARDS = [
+  { key: "tg", icon: "telegram", name: "Telegram", handle: "@ByJavohir_aep", url: "https://t.me/ByJavohir_aep", main: true },
+  { key: "gh", icon: "github", name: "GitHub", handle: "Javohir877", url: "https://github.com/Javohir877" },
+];
 
 export default function Contact() {
   const { t } = useLang();
-  const magnet = useRef(null);
   const head = useReveal();
-  const cta = useReveal();
-
-  // tugma sichqonchaga tortiladi
-  const pull = (e) => {
-    if (!finePointer) return;
-    const el = magnet.current;
-    const r = el.getBoundingClientRect();
-    const dx = e.clientX - (r.left + r.width / 2);
-    const dy = e.clientY - (r.top + r.height / 2);
-    el.style.transform = Math.hypot(dx, dy) < 220 ? `translate(${dx * 0.3}px, ${dy * 0.3}px)` : "";
-  };
+  const cards = useReveal();
 
   return (
-    <section className="sec contact" id="aloqa" onPointerMove={pull} onPointerLeave={() => (magnet.current.style.transform = "")}>
+    <section className="sec contact" id="aloqa">
       <div className="rv" ref={head}>
         <h2>{t.contact.title[0]}<em>{t.contact.title[1]}</em></h2>
         <p className="sec-sub">{t.contact.sub}</p>
       </div>
-      <div className="contact-cta rv" ref={cta}>
-        <a ref={magnet} className="btn big magnet" href="https://t.me/ByJavohir_aep" target="_blank" rel="noopener"><Lbl s={t.contact.btn} icon="telegram" /></a>
-        <a className="link" href="https://github.com/Javohir877" target="_blank" rel="noopener"><Lbl s="GitHub ↗" icon="github" /></a>
+      <div className="ct-cards rv" ref={cards}>
+        {CARDS.map((c) => (
+          <a key={c.key} className={"ct-card" + (c.main ? " main" : "")} href={c.url} target="_blank" rel="noopener">
+            <span className="ct-ic"><Icon name={c.icon} size={26} /></span>
+            <span className="ct-txt">
+              <b>{c.name}</b>
+              <small>{c.handle}</small>
+              <em>{c.main ? t.contact.tgSub : t.contact.ghSub}</em>
+            </span>
+            <span className="ct-go">{c.main ? t.contact.write : t.contact.view}<Icon name="out" size={15} /></span>
+          </a>
+        ))}
       </div>
     </section>
   );

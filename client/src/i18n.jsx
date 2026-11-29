@@ -6,7 +6,7 @@ export const LANGS = ["uz", "ru", "en"];
 
 const DICT = {
   uz: {
-    nav: { works: "Ishlar", bots: "Botlar", process: "Jarayon", quantum: "Kvant", github: "GitHub", contact: "Aloqa" },
+    nav: { works: "Ishlar", bots: "Botlar", process: "Jarayon", quantum: "Kvant", github: "GitHub", about: "Haqida", contact: "Aloqa" },
     hero: {
       eyebrow: "Sayt · Bot · Android va Windows ilova",
       cooling: "sovutilmoqda…",
@@ -66,6 +66,27 @@ const DICT = {
       title: ["Loyihangiz ", "bormi?"],
       sub: "Do'kon, kafe yoki xizmatingiz uchun sayt, bot yoki ilova.",
       btn: "Telegramda yozish",
+      tgSub: "Yozing — loyihangizni birga muhokama qilamiz",
+      ghSub: "Ochiq loyihalar va kod",
+      write: "Yozish",
+      view: "Ko'rish",
+    },
+    about: {
+      title: "Men haqimda",
+      lead: "Men Javohirman. Do'kon, kafe va xizmatlar uchun sayt, Telegram va Discord bot, Android, Windows va Linux ilovalar yasayman. Har loyihani sun'iy intellekt bilan birga yozaman, lekin har qatorini o'zim tekshiraman va loyiha internetda ishlab turguncha kuzataman.",
+      stats: ["loyiha", "bot", "platforma"],
+    },
+    pj: {
+      back: "← Barcha ishlar",
+      all: "Barcha ishlar",
+      allSub: "Har bir loyihaning to'liq hikoyasi: nima qiladi, qanday qurilgan, qayerda ishlaydi.",
+      about: "Loyiha haqida",
+      platforms: "Platformalar",
+      stack: "Texnologiyalar",
+      source: "Manba kod",
+      prev: "Oldingi loyiha",
+      next: "Keyingi loyiha",
+      more: "Batafsil →",
     },
     palette: { hint: "Qidirish", placeholder: "Bo'lim, loyiha yoki bot nomini yozing…", empty: "Hech narsa topilmadi", go: "O'tish", open: "Ochish", lang: "Til", section: "Bo'lim", project: "Loyiha", bot: "Bot", link: "Havola" },
     pwa: { install: "Telefonga o'rnatish" },
@@ -74,7 +95,7 @@ const DICT = {
   },
 
   ru: {
-    nav: { works: "Работы", bots: "Боты", process: "Процесс", quantum: "Квант", github: "GitHub", contact: "Связь" },
+    nav: { works: "Работы", bots: "Боты", process: "Процесс", quantum: "Квант", github: "GitHub", about: "Обо мне", contact: "Связь" },
     hero: {
       eyebrow: "Сайты · Боты · Приложения для Android и Windows",
       cooling: "охлаждение…",
@@ -133,6 +154,27 @@ const DICT = {
       title: ["Есть ", "проект?"],
       sub: "Сайт, бот или приложение для вашего магазина, кафе или сервиса.",
       btn: "Написать в Telegram",
+      tgSub: "Напишите — обсудим ваш проект",
+      ghSub: "Открытые проекты и код",
+      write: "Написать",
+      view: "Смотреть",
+    },
+    about: {
+      title: "Обо мне",
+      lead: "Я Джавохир. Делаю сайты, Telegram- и Discord-ботов, приложения для Android, Windows и Linux — для магазинов, кафе и сервисов. Каждый проект пишу вместе с искусственным интеллектом, но каждую строку проверяю сам и слежу за проектом, пока он не заработает в интернете.",
+      stats: ["проектов", "ботов", "платформы"],
+    },
+    pj: {
+      back: "← Все работы",
+      all: "Все работы",
+      allSub: "Полная история каждого проекта: что делает, как устроен, где работает.",
+      about: "О проекте",
+      platforms: "Платформы",
+      stack: "Технологии",
+      source: "Исходный код",
+      prev: "Предыдущий проект",
+      next: "Следующий проект",
+      more: "Подробнее →",
     },
     palette: { hint: "Поиск", placeholder: "Введите раздел, проект или бота…", empty: "Ничего не найдено", go: "Перейти", open: "Открыть", lang: "Язык", section: "Раздел", project: "Проект", bot: "Бот", link: "Ссылка" },
     pwa: { install: "Установить на телефон" },
@@ -141,7 +183,7 @@ const DICT = {
   },
 
   en: {
-    nav: { works: "Work", bots: "Bots", process: "Process", quantum: "Quantum", github: "GitHub", contact: "Contact" },
+    nav: { works: "Work", bots: "Bots", process: "Process", quantum: "Quantum", github: "GitHub", about: "About", contact: "Contact" },
     hero: {
       eyebrow: "Websites · Bots · Android and Windows apps",
       cooling: "cooling down…",
@@ -200,6 +242,27 @@ const DICT = {
       title: ["Got a ", "project?"],
       sub: "A website, bot or app for your shop, café or service.",
       btn: "Message on Telegram",
+      tgSub: "Write to me and we'll talk about your project",
+      ghSub: "Open projects and code",
+      write: "Write",
+      view: "View",
+    },
+    about: {
+      title: "About me",
+      lead: "I'm Javohir. I build websites, Telegram and Discord bots, and Android, Windows and Linux apps for shops, cafés and services. I write every project together with AI, but I check every line myself and stay with the project until it runs online.",
+      stats: ["projects", "bots", "platforms"],
+    },
+    pj: {
+      back: "← All work",
+      all: "All work",
+      allSub: "The full story of each project: what it does, how it's built, where it runs.",
+      about: "About the project",
+      platforms: "Platforms",
+      stack: "Stack",
+      source: "Source code",
+      prev: "Previous project",
+      next: "Next project",
+      more: "Details →",
     },
     palette: { hint: "Search", placeholder: "Type a section, project or bot…", empty: "Nothing found", go: "Go", open: "Open", lang: "Language", section: "Section", project: "Project", bot: "Bot", link: "Link" },
     pwa: { install: "Install app" },

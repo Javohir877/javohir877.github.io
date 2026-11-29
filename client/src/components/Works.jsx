@@ -162,7 +162,7 @@ export default function Works({ sites, bots = [], onOpen }) {
             <p className="dv-text">{pick(site.text)}</p>
             {site.tags?.length > 0 && <ul className="c-tags">{site.tags.map((tg) => <li key={tg}>{tg}</li>)}</ul>}
             <p className="dv-acts">
-              <button className="btn sm" onClick={() => onOpen(sel)}><Lbl s={t.works.details} /></button>
+              <a className="btn sm" href={`/ish/${site.id}/`}><Lbl s={t.works.details} /></a>
               <a className="link" href={site.url} target="_blank" rel="noopener"><Lbl s={t.works.site} /></a>
             </p>
           </div>
