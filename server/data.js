@@ -25,6 +25,27 @@ export const SITES = [
     wide: true,
   },
   {
+    id: "nordform",
+    platforms: ["web"],
+    repo: "https://github.com/Javohir877/nordform-mebel",
+    about: {
+      uz: "Shimoliy uslubdagi premium mebel do'koni: 45 ta mahsulot va 10 ta bo'lim — divan, kravat, oshxona, eshik, shkaf va boshqalar. Katalogda bo'lim, narx oralig'i, rang va «yangi» bo'yicha saralash hamda qidiruv bor. Mahsulot oynasida rang, material va o'lchamni tanlaysiz — narx shu zahoti qayta hisoblanadi. Sevimlilar, savat va buyurtma rasmiylashtirish brauzerda saqlanadi, tayyor xona yechimlari bo'limi ham bor. Hech qanday freymvorksiz, sof HTML, CSS va JavaScript.",
+      ru: "Магазин премиальной мебели в скандинавском стиле: 45 товаров и 10 разделов — диваны, кровати, кухни, двери, шкафы и другое. В каталоге — фильтры по разделу, цене, цвету и новинкам, сортировка и поиск. В карточке товара выбираете цвет, материал и размер — цена пересчитывается сразу. Избранное, корзина и оформление заказа сохраняются в браузере, есть раздел готовых решений для комнат. Без фреймворков: чистые HTML, CSS и JavaScript.",
+      en: "A premium Nordic-style furniture store: 45 products in 10 sections, including sofas, beds, kitchens, doors and wardrobes. The catalog has filters by section, price range, colour and new arrivals, plus sorting and search. In the product window you pick colour, material and size, and the price updates instantly. Favourites, cart and checkout are kept in the browser, and there is a ready-made room ideas section. No frameworks: plain HTML, CSS and JavaScript.",
+    },
+    name: "NordForm",
+    text: {
+      uz: "Premium mebel do'koni: katalog, filtrlar, rang va material tanlash, savat.",
+      ru: "Магазин премиальной мебели: каталог, фильтры, выбор цвета и материала, корзина.",
+      en: "Premium furniture store: catalog, filters, colour and material options, cart.",
+    },
+    tags: ["HTML", "CSS", "JavaScript", "localStorage"],
+    url: "https://javohir877.github.io/nordform-mebel/",
+    img: "/img/nordform.webp",
+    phone: "/img/nordform-m.webp",
+    wide: true,
+  },
+  {
     id: "navo",
     platforms: ["windows", "linux", "android"],
     repo: "https://github.com/Javohir877/navo",

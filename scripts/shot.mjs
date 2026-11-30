@@ -7,6 +7,7 @@
 //   TOUCH=1    sensorli ekranni taqlid qilish
 //   PRE=<js>   sahifa ochilishidan oldin bajariladigan kod
 //   EVAL=<js>  skrinshotdan oldin bajarib, natijasini chiqaradi
+//   MOBILE=0|1 telefon emulyatsiyasini majburan o'chirish/yoqish (ba'zi saytlarda rasmlar mobil rejimda yuklanmaydi)
 //   CHROME=... brauzer manzili (standart: Google Chrome)
 import { spawn } from "node:child_process";
 import { writeFileSync } from "node:fs";
@@ -39,7 +40,7 @@ const pending = new Map();
 ws.onmessage = (e) => { const m = JSON.parse(e.data); if (pending.has(m.id)) { pending.get(m.id)(m.result); pending.delete(m.id); } };
 const send = (method, params = {}) => new Promise((r) => { pending.set(++id, r); ws.send(JSON.stringify({ id, method, params })); });
 
-const mobile = Number(w) < 600;
+const mobile = process.env.MOBILE ? process.env.MOBILE === "1" : Number(w) < 600;
 const dpr = +(process.env.DPR || (mobile ? 2 : 1));
 await send("Emulation.setDeviceMetricsOverride", { width: +w, height: +h, deviceScaleFactor: dpr, mobile });
 if (process.env.TOUCH) {
