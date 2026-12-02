@@ -8,10 +8,10 @@ const DICT = {
   uz: {
     nav: { works: "Ishlar", bots: "Botlar", process: "Jarayon", quantum: "Kvant", github: "GitHub", about: "Haqida", contact: "Aloqa" },
     hero: {
-      eyebrow: "Sayt · Bot · Android va Windows ilova",
+      eyebrow: "Javohir · Sayt · Bot · Ilova",
       cooling: "sovutilmoqda…",
       // fe'llar alohida — ular navbat bilan yonadi
-      parts: ["Men Javohirman. Sun'iy intellekt bilan birgalikda kod ", 0, ", uni ", 1, ", ", 2, " va ", 3, "."],
+      parts: ["Sayt, bot va ilovalarni ", 0, ", ", 1, ", ", 2, " va ", 3, "."],
       verbs: ["yozaman", "tahrirlayman", "sayqallayman", "ishga tushiraman"],
       cta: "Ishlarni ko'rish",
       tg: "Telegramda yozish ›",
@@ -97,9 +97,9 @@ const DICT = {
   ru: {
     nav: { works: "Работы", bots: "Боты", process: "Процесс", quantum: "Квант", github: "GitHub", about: "Обо мне", contact: "Связь" },
     hero: {
-      eyebrow: "Сайты · Боты · Приложения для Android и Windows",
+      eyebrow: "Жавохир · Сайты · Боты · Приложения",
       cooling: "охлаждение…",
-      parts: ["Я Жавохир. Вместе с искусственным интеллектом я ", 0, " код, ", 1, ", ", 2, " и ", 3, " его."],
+      parts: ["Сайты, боты и приложения я ", 0, ", ", 1, ", ", 2, " и ", 3, "."],
       verbs: ["пишу", "правлю", "шлифую", "запускаю"],
       cta: "Смотреть работы",
       tg: "Написать в Telegram ›",
@@ -161,7 +161,7 @@ const DICT = {
     },
     about: {
       title: "Обо мне",
-      lead: "Я Джавохир. Делаю сайты, Telegram- и Discord-ботов, приложения для Android, Windows и Linux — для магазинов, кафе и сервисов. Каждый проект пишу вместе с искусственным интеллектом, но каждую строку проверяю сам и слежу за проектом, пока он не заработает в интернете.",
+      lead: "Я Жавохир. Делаю сайты, Telegram- и Discord-ботов, приложения для Android, Windows и Linux — для магазинов, кафе и сервисов. Каждый проект пишу вместе с искусственным интеллектом, но каждую строку проверяю сам и слежу за проектом, пока он не заработает в интернете.",
       stats: ["проектов", "ботов", "платформы"],
     },
     pj: {
@@ -185,9 +185,9 @@ const DICT = {
   en: {
     nav: { works: "Work", bots: "Bots", process: "Process", quantum: "Quantum", github: "GitHub", about: "About", contact: "Contact" },
     hero: {
-      eyebrow: "Websites · Bots · Android and Windows apps",
+      eyebrow: "Javohir · Websites · Bots · Apps",
       cooling: "cooling down…",
-      parts: ["I'm Javohir. Together with AI I ", 0, " code, ", 1, " it, ", 2, " it and ", 3, " it."],
+      parts: ["I ", 0, ", ", 1, ", ", 2, " and ", 3, " websites, bots and apps."],
       verbs: ["write", "edit", "polish", "ship"],
       cta: "See my work",
       tg: "Message on Telegram ›",
