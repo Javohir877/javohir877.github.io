@@ -225,7 +225,9 @@ i, em { font-style: normal; }
 
 .hero em.on { color: var(--fg); }
 .hero em.on::after { transform: scaleX(1); }
-.hero em.done { color: var(--fg); }
+/* chiziq keyingi fe'lga o'tgach, oldingisi yana xiralashadi; chiziq o'ngga qarab yig'iladi */
+.hero em.done { color: var(--verb); }
+.hero em.done::after { transform-origin: right; }
 
 .hero-links { display: flex; align-items: center; gap: 28px; margin-top: 36px; }
 
