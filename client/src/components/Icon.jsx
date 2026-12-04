@@ -29,6 +29,15 @@ export default function Icon({ name, size = 16, className = "" }) {
       </svg>
     );
   }
+  if (name === "telegram-logo") {
+    // Telegram rasmiy rangli logosi: ko'k doira, ichida oq samolyotcha
+    return (
+      <svg className={cls + " ic-tg"} width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" fill="#fff" />
+        <path d={siTelegram.path} fill="#26A5E4" />
+      </svg>
+    );
+  }
   const brand = BRAND[name];
   if (brand) {
     return (

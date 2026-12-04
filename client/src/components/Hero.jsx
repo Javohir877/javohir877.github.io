@@ -55,7 +55,7 @@ export default function Hero({ phase, bots }) {
         </h1>
         <p className="hero-links">
           <a className="btn" href="#ishlar">{t.hero.cta}</a>
-          <a className="link" href="https://t.me/ByJavohir_aep" target="_blank" rel="noopener"><Lbl s={t.hero.tg} icon="telegram" /></a>
+          <a className="link" href="https://t.me/ByJavohir_aep" target="_blank" rel="noopener"><Lbl s={t.hero.tg} icon="telegram-logo" /></a>
         </p>
       </div>
 

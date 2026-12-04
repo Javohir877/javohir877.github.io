@@ -4,7 +4,7 @@ import { useLang } from "../i18n.jsx";
 import Icon from "./Icon.jsx";
 
 const CARDS = [
-  { key: "tg", icon: "telegram", name: "Telegram", handle: "@ByJavohir_aep", url: "https://t.me/ByJavohir_aep", main: true },
+  { key: "tg", icon: "telegram-logo", name: "Telegram", handle: "@ByJavohir_aep", url: "https://t.me/ByJavohir_aep", main: true },
   { key: "gh", icon: "github", name: "GitHub", handle: "Javohir877", url: "https://github.com/Javohir877" },
 ];
 

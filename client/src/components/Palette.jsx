@@ -62,7 +62,7 @@ export default function Palette({ open, setOpen, sites, bots }) {
         kind: t.palette.lang, label: LANG_NAMES[l], extra: l.toUpperCase(), icon: "lang",
         run: () => setLang(l),
       })),
-      { kind: t.palette.link, label: "Telegram", extra: "@ByJavohir_aep", icon: "telegram", run: () => window.open("https://t.me/ByJavohir_aep", "_blank", "noopener") },
+      { kind: t.palette.link, label: "Telegram", extra: "@ByJavohir_aep", icon: "telegram-logo", run: () => window.open("https://t.me/ByJavohir_aep", "_blank", "noopener") },
       { kind: t.palette.link, label: "GitHub", extra: "Javohir877", icon: "github", run: () => window.open("https://github.com/Javohir877", "_blank", "noopener") },
     ];
     const needle = q.trim().toLowerCase();
