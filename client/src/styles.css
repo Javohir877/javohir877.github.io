@@ -1272,6 +1272,8 @@ pre.art { display: grid; white-space: pre-wrap; word-break: break-word; overflow
 @media (max-width: 860px) {
   .dv-list { display: flex; gap: 6px; margin: 0 -20px; padding: 0 20px 4px; overflow-x: auto; scrollbar-width: none; }
   .dv-list::-webkit-scrollbar { display: none; }
+  .dv-list > li { flex: none; }
+  .dv-list li button { grid-template-columns: auto; }
   .dv-list button { grid-template-columns: auto auto; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; white-space: nowrap; }
   .dv-n, .dv-pf { display: none; }
   .dv-list button .dv-name { font-size: 15px; }

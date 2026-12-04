@@ -46,6 +46,27 @@ export const SITES = [
     wide: true,
   },
   {
+    id: "lavora",
+    platforms: ["web"],
+    repo: "https://github.com/Javohir877/Lavora-restaurant",
+    about: {
+      uz: "Italyan restoranining bordo va oltin ranglardagi sayti, uch tilda. Menyuda 18 ta taom rasm bilan: kartochka bosilganda markazda oynacha ochiladi, unda gramm, kaloriya, baho va narx bor. Manzillar sahifasida O'zbekiston xaritasi: nuqta ustiga borilganda oyna chiqadi, filial tanlansa yon panel sirpanib kiradi va ish vaqti «hozir ochiq/yopiq» ko'rinadi. Stol band qilish va fikr bildirish WhatsApp'ga tayyor xabar bo'lib boradi. Freymvorksiz: sof HTML, CSS va JavaScript.",
+      ru: "Сайт итальянского ресторана в бордовых и золотых тонах, на трёх языках. В меню 18 блюд с фото: по нажатию на карточку в центре открывается окно с граммовкой, калориями, оценкой и ценой. На странице адресов карта Узбекистана: при наведении на точку появляется окно, при выборе филиала выезжает боковая панель, а часы работы показывают «открыто/закрыто». Бронь стола и отзывы уходят в WhatsApp готовым сообщением. Без фреймворков: чистые HTML, CSS и JavaScript.",
+      en: "An Italian restaurant site in burgundy and gold, in three languages. The menu has 18 dishes with photos: tap a card and a centred window opens with weight, calories, rating and price. The locations page has a map of Uzbekistan: hover a point for a pop-up, pick a branch and a side panel slides in, with live open/closed hours. Table booking and feedback go to WhatsApp as a ready-made message. No frameworks: plain HTML, CSS and JavaScript.",
+    },
+    name: "Lavora",
+    text: {
+      uz: "Italyan restorani: rasmli menyu, filiallar xaritasi, stol band qilish.",
+      ru: "Итальянский ресторан: меню с фото, карта филиалов, бронь стола.",
+      en: "Italian restaurant: photo menu, branch map, table booking.",
+    },
+    tags: ["HTML", "CSS", "JavaScript", "SVG"],
+    url: "https://javohir877.github.io/Lavora-restaurant/",
+    img: "/img/lavora.webp",
+    phone: "/img/lavora-m.webp",
+    wide: true,
+  },
+  {
     id: "navo",
     platforms: ["windows", "linux", "android"],
     repo: "https://github.com/Javohir877/navo",
