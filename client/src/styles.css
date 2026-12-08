@@ -93,29 +93,17 @@ i, em { font-style: normal; }
 
 .backdrop { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
 
-/* nozik katak to'r, chetlarga qarab so'nadi */
-.bd-grid {
+/* qora tuynuk (WebGL kanvas, kichik o'lchamda chizilib cho'ziladi); yuklanguncha shunchaki qora fon */
+.bd-hole {
   position: absolute;
   inset: 0;
-  background-image:
-    linear-gradient(rgba(238, 234, 226, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(238, 234, 226, 0.045) 1px, transparent 1px);
-  background-size: 72px 72px;
-  background-position: center top;
-  -webkit-mask-image: radial-gradient(ellipse 75% 60% at 50% 35%, #000 20%, transparent 80%);
-          mask-image: radial-gradient(ellipse 75% 60% at 50% 35%, #000 20%, transparent 80%);
-}
-
-/* sichqonchaga ergashadigan yumshoq krem yorug'lik */
-.bd-light {
-  position: absolute;
-  inset: 0;
+  width: 100%;
+  height: 100%;
   opacity: 0;
-  transition: opacity 0.8s;
-  background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 30%), rgba(238, 234, 226, 0.055), transparent 70%);
+  transition: opacity 1.2s;
 }
 
-.lit .bd-light { opacity: 1; }
+.bd-hole.on { opacity: 1; }
 
 /* mayda don */
 .bd-grain {
