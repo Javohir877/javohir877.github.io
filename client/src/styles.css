@@ -1117,6 +1117,9 @@ pre.art { display: grid; white-space: pre-wrap; word-break: break-word; overflow
   .q-ui .hint { padding: 0 10px; }
   .q-list button { padding: 10px 12px; }
   .langs button { padding: 4px 7px; font-size: 11px; }
+  /* telefonda barmoq tegadigan joy kattaroq (ko'rinishi o'zgarmaydi) */
+  .langs button { position: relative; }
+  .langs button::after { content: ""; position: absolute; inset: -11px -2px; }
   .scroll-cue { display: none; }
   .steps b { font-size: 16px; }
   .tilt { perspective: 900px; }

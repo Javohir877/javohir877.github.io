@@ -43,7 +43,7 @@ export function Page({ page, views = null, sites = FALLBACK.sites, bots = FALLBA
   }, []);
   return (
     <>
-      <Backdrop />
+      <Backdrop quiet={page !== "home"} />
       <Nav page={page} onSearch={() => setPalette(true)} />
       {children}
       <Footer views={views} />

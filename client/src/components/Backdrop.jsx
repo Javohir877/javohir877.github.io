@@ -82,7 +82,8 @@ function compile(gl, type, src) {
   return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
 }
 
-export default function Backdrop() {
+// quiet — ichki sahifalarda: u yerda matn disk ustiga tushadi, shuning uchun tuynuk xiraroq
+export default function Backdrop({ quiet = false }) {
   const canvas = useRef(null);
 
   useEffect(() => {
@@ -135,7 +136,7 @@ export default function Backdrop() {
       gl.uniform1f(u.INC, 0.1 + cur * 0.12);
       gl.uniform1f(u.STEPS, steps);
       // yaqinlashganda disk katta bo'ladi: matn o'qilishi uchun xiraroq
-      gl.uniform1f(u.DIM, 0.78 - cur * 0.36);
+      gl.uniform1f(u.DIM, (quiet ? 0.46 : 0.78) - cur * (quiet ? 0.16 : 0.36));
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
 
@@ -167,7 +168,7 @@ export default function Backdrop() {
       removeEventListener("resize", size);
       if (onScroll) removeEventListener("scroll", onScroll);
     };
-  }, []);
+  }, [quiet]);
 
   return (
     <div className="backdrop" aria-hidden="true">
