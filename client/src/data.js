@@ -66,6 +66,26 @@ const SITES = [
     wide: true,
   },
   {
+    id: "deltaguard",
+    platforms: ["web"],
+    about: {
+      uz: "DZ TEAM Discord serverining sayti — DeltaGuard boti yig'gan ma'lumotlar ustida ishlaydi. Bosh sahifada server statistikasi, hozir voice'da o'tirganlar va haftalik TOP shohsupasi; reyting va har bir a'zoning profili bor. Discord orqali kiriladi. Moderatorlar uchun mod panel: 14 kunlik grafiklar, jazolar tarixi, shikoyatlar va voice sessiyalari. Adminlar saytdan turib voice, rollar va emojilarni boshqaradi — har amal audit logga yoziladi. Admin kirishi parol (scrypt), 5 xatodan keyin blok va ixtiyoriy 2FA bilan himoyalangan.",
+      ru: "Сайт Discord-сервера DZ TEAM — работает на данных, которые собирает бот DeltaGuard. На главной — статистика сервера, кто сейчас в войсе и пьедестал недельного TOP; есть рейтинг и профиль каждого участника. Вход через Discord. Для модераторов — мод-панель: графики за 14 дней, история наказаний, жалобы и голосовые сессии. Админы управляют войсом, ролями и эмодзи прямо с сайта — каждое действие пишется в аудит-лог. Вход админов защищён паролем (scrypt), блокировкой после 5 ошибок и необязательной 2FA.",
+      en: "The website of the DZ TEAM Discord server, built on the data the DeltaGuard bot collects. The home page shows server stats, who is in voice right now and the weekly TOP podium; there is a leaderboard and a profile for every member. Sign-in is through Discord. Moderators get a mod panel: 14-day charts, punishment history, reports and voice sessions. Admins manage voice, roles and emoji from the site, and every action goes to the audit log. Admin sign-in is protected by a scrypt password, a lockout after 5 failed attempts and optional 2FA.",
+    },
+    name: "DeltaGuard",
+    text: {
+      uz: "Discord server sayti: jonli statistika, reyting, profillar va mod panel.",
+      ru: "Сайт Discord-сервера: живая статистика, рейтинг, профили и мод-панель.",
+      en: "Discord server site: live stats, leaderboard, profiles and a mod panel.",
+    },
+    tags: ["Node.js", "Express", "SQLite", "Discord OAuth2"],
+    url: "https://deltaguard.onrender.com/",
+    img: "/img/deltaguard.webp",
+    phone: "/img/deltaguard-m.webp",
+    wide: true,
+  },
+  {
     id: "navo",
     platforms: ["windows", "linux", "android"],
     repo: "https://github.com/Javohir877/navo",
@@ -267,6 +287,25 @@ const BOTS = [
       { from: "bot", text: { uz: "DELTA ZONE jamoasiga ariza. Ismingizni yozing.", ru: "Заявка в команду DELTA ZONE. Напишите своё имя.", en: "Application to DELTA ZONE. Send your name." } },
       { from: "me", text: { uz: "Javohir", ru: "Жавохир", en: "Javohir" } },
       { from: "bot", text: { uz: "Ariza yuborildi. Javobni shu yerda olasiz.", ru: "Заявка отправлена. Ответ придёт сюда.", en: "Application sent. You'll get the answer here." } },
+    ],
+  },
+  {
+    user: "deltaguard",
+    platform: "discord",
+    url: "https://discord.com/oauth2/authorize?client_id=1578830010196955188&scope=bot+applications.commands&permissions=1099780189382",
+    name: "DeltaGuard",
+    img: "/img/bot-deltaguard.png",
+    text: {
+      uz: "DZ TEAM serverining nazorat boti: mute, ban va rollar sababi bilan, so'kinish filtri, kirish kartalari, level va haftalik TOP.",
+      ru: "Бот модерации сервера DZ TEAM: мут, бан и роли с причиной, фильтр мата, карточки входа, уровни и недельный TOP.",
+      en: "Moderation bot for the DZ TEAM server: mutes, bans and roles with a reason, a profanity filter, welcome cards, levels and a weekly TOP.",
+    },
+    // namuna suhbat (saytda «namuna» deb belgilanadi)
+    demo: [
+      { from: "me", text: { uz: "/mute", ru: "/mute", en: "/mute" } },
+      { from: "bot", text: { uz: "Oyna ochildi: kim, qaysi qoida, muddat va dalil. Mute berildi — log kanaliga yozildi.", ru: "Открылось окно: кто, какое правило, срок и доказательство. Мут выдан — записано в лог-канал.", en: "A form opens: who, which rule, duration and evidence. Mute applied and written to the log channel." } },
+      { from: "me", text: { uz: "/rank", ru: "/rank", en: "/rank" } },
+      { from: "bot", text: { uz: "12-level · Oltin daraja. Shu hafta TOP'da 4-o'rindasiz.", ru: "12-й уровень · Золото. На этой неделе вы 4-й в TOP.", en: "Level 12 · Gold tier. You're 4th in this week's TOP." } },
     ],
   },
   {
