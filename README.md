@@ -1,6 +1,6 @@
 # Javohir — portfolio
 
-Sayt: https://javohir877.github.io
+Sayt: https://javohirjonnn.pages.dev
 
 - `client/` — frontend: React + Vite, 3D telefon three.js'da, uch tilda (uz / ru / en — `client/src/i18n.jsx`),
   GitHub faolligi bo'limi GitHub API'dan jonli olinadi
@@ -27,12 +27,16 @@ cd ../server && npm start
 Server `client/dist` ni o'zi tarqatadi, ya'ni bitta Node xizmati yetarli
 (Render, Railway, VPS). `PORT` muhit o'zgaruvchisi qo'llab-quvvatlanadi.
 
-## GitHub Pages
+## Cloudflare Pages
 
-`gh-pages` tarmog'ida yig'ilgan frontend turadi (backendsiz: loyihalar
+Yig'ilgan frontend Cloudflare Pages'dagi `javohirjonnn` loyihasida turadi (backendsiz: loyihalar
 `client/src/data.js` dan olinadi, ko'rishlar hisoblagichi ko'rinmaydi).
-Joylash va yangilash (Git Bash'da): `bash deploy.sh` — manba kodni `main` ga,
-yig'ilgan saytni `gh-pages` ga yuklaydi, birinchi marta repozitoriya va Pages'ni ham yaratadi.
+Joylash va yangilash (Git Bash'da): `bash deploy.sh` — manba kodni GitHub'dagi `main` ga,
+yig'ilgan saytni Cloudflare Pages'ga yuklaydi (`npx wrangler login` bir marta qilingan bo'lishi kerak).
+Kesh sozlamalari: `client/public/_headers`.
+
+Eski manzil `javohir877.github.io` yangisiga yo'naltiradi: `gh-pages` tarmog'ida har sahifa o'rniga
+yo'naltiruvchi HTML turadi (`scripts/github-redirect.sh`; yangi sahifa qo'shilsa, qayta ishga tushiring).
 
 ## Yangi ish qo'shish
 

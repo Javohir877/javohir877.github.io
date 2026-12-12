@@ -1,8 +1,8 @@
 // Backend bilan aloqa. Server ishlamasa, sayt o'zidagi zaxira ma'lumot bilan ochilaveradi.
 import { FALLBACK } from "./data.js";
 
-// GitHub Pages faqat statik fayllarni beradi — u yerda backend yo'q
-const HAS_API = !location.hostname.endsWith("github.io");
+// Cloudflare Pages (va eski GitHub Pages) faqat statik fayllarni beradi — u yerda backend yo'q
+const HAS_API = !/(\.pages\.dev|\.github\.io)$/.test(location.hostname);
 
 export async function getProjects() {
   if (!HAS_API) return FALLBACK;

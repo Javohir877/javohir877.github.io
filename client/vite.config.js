@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { SITES } from "../server/data.js";
 
-const ORIGIN = "https://javohir877.github.io";
+const ORIGIN = "https://javohirjonnn.pages.dev";
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
 // Loyiha sahifalari: /ish/<id>/. Dev'da hammasi ish/index.html'ga yo'naltiriladi,
