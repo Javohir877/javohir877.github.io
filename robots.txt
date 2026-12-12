@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://javohirjonnn.pages.dev/sitemap.xml
