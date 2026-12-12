@@ -1033,29 +1033,39 @@ pre.art { display: grid; white-space: pre-wrap; word-break: break-word; overflow
 .dv-stage:has(.no-gl) .dv-fallback { opacity: 1; }
 .dv-stage .hint { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; text-align: center; }
 
-.dv-list { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+/* loyiha tanlash: har qatorda kichik skrinshot, raqam, nom va platformalar.
+   Tanlangan qator ajralib turadi, ostidagi ko'k chiziq keyingi loyihagacha qolgan vaqtni ko'rsatadi. */
+.dv-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
 .dv-list button {
+  position: relative;
   display: grid;
-  grid-template-columns: 30px 1fr auto;
+  grid-template-columns: 64px 26px 1fr auto;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   width: 100%;
-  padding: 10px 12px;
-  border: 0;
-  border-radius: 12px;
+  padding: 7px 14px 7px 7px;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 14px;
   background: none;
   color: var(--dim);
   font: inherit;
   text-align: left;
   cursor: pointer;
-  transition: color 0.3s, background 0.3s;
+  transition: color 0.3s, background 0.3s, border-color 0.3s;
 }
-.dv-list button:hover { color: var(--fg); }
-.dv-list button.on { color: var(--fg); background: var(--card); }
-.dv-n { font: 12px var(--mono); }
-.dv-list button.on .dv-n { color: var(--blue); }
-.dv-name { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
-.dv-pf { display: flex; gap: 6px; opacity: 0.7; }
+.dv-list button:hover { color: var(--fg); background: color-mix(in srgb, var(--card) 55%, transparent); }
+.dv-list button.on { color: var(--fg); background: var(--card); border-color: var(--line); }
+.dv-thumb { display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 8px; background: var(--card2); box-shadow: 0 0 0 1px var(--line); }
+.dv-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0.45; filter: grayscale(0.6); transition: opacity 0.4s, filter 0.4s, transform 0.6s var(--ease); }
+.dv-list button:hover .dv-thumb img { opacity: 0.8; filter: none; }
+.dv-list button.on .dv-thumb img { opacity: 1; filter: none; transform: scale(1.06); }
+.dv-name { overflow: hidden; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; white-space: nowrap; text-overflow: ellipsis; }
+.dv-pf { display: flex; gap: 6px; opacity: 0.6; }
+.dv-bar { position: absolute; left: 14px; right: 14px; bottom: 0; height: 2px; border-radius: 2px; background: var(--line); }
+.dv-bar::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--blue); transform: scaleX(0); transform-origin: left; }
+.dv-list.auto .dv-bar::after { animation: dv-bar var(--step) linear forwards; }
+@keyframes dv-bar { to { transform: scaleX(1); } }
 .dv-info { margin-top: 18px; padding: 0 12px; animation: dv-in 0.6s var(--ease); }
 .dv-text { color: var(--dim); font-size: 16px; line-height: 1.5; }
 .dv-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 16px; }
@@ -1261,21 +1271,23 @@ pre.art { display: grid; white-space: pre-wrap; word-break: break-word; overflow
   .dv-stage { height: clamp(300px, 62vw, 520px); }
 }
 @media (max-width: 860px) {
-  .dv-list { display: flex; gap: 6px; margin: 0 -20px; padding: 0 20px 4px; overflow-x: auto; scrollbar-width: none; }
+  /* telefonda: rasmli kartochkalar yonga suriladi */
+  .dv-list { display: flex; gap: 8px; margin: 0 -20px; padding: 2px 20px 6px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 0 20px; scrollbar-width: none; }
   .dv-list::-webkit-scrollbar { display: none; }
-  .dv-list > li { flex: none; }
-  .dv-list li button { grid-template-columns: auto; }
-  .dv-list button { grid-template-columns: auto auto; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; white-space: nowrap; }
-  .dv-n, .dv-pf { display: none; }
-  .dv-list button .dv-name { font-size: 15px; }
-  .dv-list button.on { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  .dv-list > li { flex: none; width: 132px; scroll-snap-align: start; }
+  .dv-list button, .dv-list li button { grid-template-columns: auto 1fr; grid-template-rows: auto auto; gap: 8px 6px; padding: 6px 6px 10px; border-color: var(--line); }
+  .dv-thumb { grid-column: 1 / -1; }
+  .dv-pf { display: none; }
+  .dv-list button .dv-n { font-size: 12px; }
+  .dv-list button .dv-name { font-size: 14px; }
+  .dv-list button.on { border-color: color-mix(in srgb, var(--fg) 55%, transparent); }
+  .dv-bar { left: 8px; right: 8px; }
   .dv-info { margin-top: 14px; padding: 0; }
   .dv-text { font-size: 15px; }
 }
 
 /* raqamlar: qalin, bir xil kenglikdagi raqamlar */
 .dv-n, .pipe-n { font: 700 15px/1 var(--sans); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; color: color-mix(in srgb, var(--fg) 35%, transparent); }
-.dv-list button { grid-template-columns: 34px 1fr auto; }
 .dv-list button.on .dv-n, .pipe-steps li.on .pipe-n { color: var(--blue); }
 .pipe-n { font-size: 17px; }
 .w-stats b { font: 700 20px/1 var(--sans); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }

@@ -60,7 +60,7 @@ const SITES = [
       en: "Italian restaurant: photo menu, branch map, table booking.",
     },
     tags: ["HTML", "CSS", "JavaScript", "SVG"],
-    url: "https://lavora-168.pages.dev/",
+    url: "https://lavora-restaurant.pages.dev/",
     img: "/img/lavora.webp",
     phone: "/img/lavora-m.webp",
     wide: true,

@@ -90,13 +90,17 @@ function Count({ to }) {
 const DevicesScene = lazy(() => import("./DevicesScene.jsx"));
 
 const PLATFORM_ICON = { web: null, android: "android", windows: "windows", linux: "linux" };
+const STEP = 6500; // avtomatik almashish oralig'i (ms)
+const HOLD = 12000; // foydalanuvchi tanlagach, shuncha vaqt o'zi almashmaydi
 
 export default function Works({ sites, bots = [], onOpen }) {
   const { t, pick } = useLang();
   const [sel, setSel] = useState(0);
   const [mount, setMount] = useState(false);
-  const touched = useRef(0);
+  const [hold, setHold] = useState(false);
+  const [seen, setSeen] = useState(false);
   const stage = useRef(null);
+  const list = useRef(null);
   const side = useReveal();
   const platforms = new Set(sites.flatMap((s) => s.platforms || []));
   const stats = [sites.length, bots.length, platforms.size];
@@ -110,19 +114,37 @@ export default function Works({ sites, bots = [], onOpen }) {
     return () => io.disconnect();
   }, []);
 
-  // hech kim tegmasa, loyihalar o'zi almashadi (bo'lim ko'rinib turganda)
+  // bo'lim ko'rinib turganini kuzatamiz
   useEffect(() => {
-    if (reduced) return;
-    let on = false;
-    const io = new IntersectionObserver(([e]) => { on = e.isIntersecting; }, { threshold: 0.4 });
+    const io = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { threshold: 0.4 });
     io.observe(stage.current);
-    const id = setInterval(() => {
-      if (on && Date.now() - touched.current > 12000) setSel((s) => (s + 1) % sites.length);
-    }, 6500);
-    return () => { clearInterval(id); io.disconnect(); };
-  }, [sites.length]);
+    return () => io.disconnect();
+  }, []);
 
-  const choose = (i) => { touched.current = Date.now(); setSel(i); };
+  // hech kim tegmasa, loyihalar o'zi almashadi; ko'k chiziq shu vaqtni ko'rsatadi
+  const auto = !reduced && seen && !hold;
+  useEffect(() => {
+    if (!auto) return;
+    const id = setTimeout(() => setSel((s) => (s + 1) % sites.length), STEP);
+    return () => clearTimeout(id);
+  }, [auto, sel, sites.length]);
+
+  useEffect(() => {
+    if (!hold) return;
+    const id = setTimeout(() => setHold(false), HOLD);
+    return () => clearTimeout(id);
+  }, [hold, sel]);
+
+  // telefonda tanlangan kartochka yon lentada ko'rinib tursin (sahifa o'zi siljimasin)
+  useEffect(() => {
+    const ul = list.current;
+    const li = ul?.children[sel];
+    if (!li || ul.scrollWidth <= ul.clientWidth) return;
+    const dx = li.getBoundingClientRect().left - ul.getBoundingClientRect().left;
+    ul.scrollTo({ left: ul.scrollLeft + dx - (ul.clientWidth - li.offsetWidth) / 2, behavior: reduced ? "auto" : "smooth" });
+  }, [sel]);
+
+  const choose = (i) => { setHold(true); setSel(i); };
 
   return (
     <section className="sec" id="ishlar">
@@ -145,15 +167,17 @@ export default function Works({ sites, bots = [], onOpen }) {
         </div>
 
         <div className="dv-side rv" ref={side}>
-          <ol className="dv-list" role="tablist" aria-label={t.works.title}>
+          <ol className={"dv-list" + (auto ? " auto" : "")} ref={list} role="tablist" aria-label={t.works.title} style={{ "--step": STEP + "ms" }}>
             {sites.map((s, i) => (
               <li key={s.id}>
                 <button role="tab" aria-selected={i === sel} className={i === sel ? "on" : ""} onClick={() => choose(i)}>
+                  <span className="dv-thumb"><img src={s.img} alt="" loading="lazy" decoding="async" width="2880" height="1800" /></span>
                   <span className="dv-n">{String(i + 1).padStart(2, "0")}</span>
                   <span className="dv-name">{s.name}</span>
                   <span className="dv-pf">
                     {(s.platforms || []).map((p) => PLATFORM_ICON[p] && <Icon key={p} name={PLATFORM_ICON[p]} size={13} />)}
                   </span>
+                  {i === sel && <i className="dv-bar" key={sel + "-" + auto} aria-hidden="true" />}
                 </button>
               </li>
             ))}
