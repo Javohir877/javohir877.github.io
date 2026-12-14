@@ -88,6 +88,8 @@ const SITES = [
   {
     id: "bytometer",
     platforms: ["windows", "android"],
+    repo: "https://github.com/Javohir877/bytometer",
+    exe: "https://github.com/Javohir877/bytometer/releases/latest/download/Bytometer-Setup-0.2.0.exe",
     apk: "https://bytometer.pages.dev/downloads/Bytometer-0.2.0.apk",
     about: {
       uz: "Internet trafigini kuzatuvchi ilova: Windows va Android uchun. Har bir dastur har bir tarmoqda (Wi-Fi, hotspot, mobil internet) qancha ma'lumot sarflaganini ko'rsatadi, oxirgi 30 kun tarixi Windows'ning o'z yozuvlaridan darhol olinadi. Tarif limitini kiritsangiz, 80% va 100% da ogohlantiradi. Tezlik testi va kompyuterdagi keraksiz fayllarni tozalash ham bor. Akkaunt va telemetriya yo'q, hamma narsa qurilmada qoladi. Kompyuterda Electron, Android'da Java; ikkalasida bitta interfeys kodi. APK Gradle'siz yig'iladi va 61 KB chiqadi. Saytida oylik trafik kalkulyatori bor.",
